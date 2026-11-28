@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d25">
+<title>Para Emma ✨</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif}
+body{color:#fff;background:radial-gradient(ellipse at 50% 110%,#25245c 0%,#101936 42%,#070b1e 100%);overflow-x:hidden}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 7px 2px #dbe8ff;animation:twinkle var(--t) ease-in-out infinite alternate;opacity:var(--o)}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.6)}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:36px 18px;text-align:center}
+.panel{width:min(760px,100%);padding:34px 18px 42px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#b8c7f4}
+h1{font-size:clamp(42px,10vw,76px);font-weight:400;letter-spacing:.14em;margin:18px 0 4px;text-shadow:0 0 18px #b8d4ff,0 0 42px #799bff}
+.subtitle{color:#d8def6;font-size:17px;line-height:1.7;margin:10px auto 22px;max-width:520px}
+.name-wrap{position:relative;margin:18px auto 8px;width:min(650px,100%)}
+svg{width:100%;height:auto;overflow:visible}
+.name-line{fill:none;stroke:#dceaff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px #b9d7ff);opacity:.92}
+.name-dot{fill:#fff;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px #8db6ff);animation:twinkle 1.8s infinite alternate}
+.hint{font:12px Arial,sans-serif;letter-spacing:.12em;color:#aebde8;margin:12px 0 24px}
+button{border:1px solid #9db5f1;background:rgba(129,157,232,.13);color:#fff;border-radius:999px;padding:13px 22px;font-size:15px;cursor:pointer;transition:.2s}
+button:hover{background:rgba(129,157,232,.28);transform:translateY(-1px)}
+.message{display:none;max-width:510px;margin:24px auto 0;padding:22px 18px;border-top:1px solid #758fc9;border-bottom:1px solid #758fc9;color:#f0f3ff;font-size:clamp(18px,4vw,23px);line-height:1.65;animation:fade .8s ease}
+.message.show{display:block}
+.date{font:12px Arial,sans-serif;letter-spacing:.24em;color:#bdc9ee;margin-top:28px}
+.small{font-size:13px;color:#9eadd8;margin-top:8px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+footer{font:11px Arial,sans-serif;color:#7f8db8;letter-spacing:.12em;margin-top:28px}
+@media(max-width:480px){.panel{padding:25px 8px}.subtitle{font-size:15px}.hint{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<main>
+<section class="panel">
+<div class="kicker">Un pedacito de universo para vos</div>
+<h1>EMMA</h1>
+<p class="subtitle">Entre millones de estrellas, hay una que hace que todo mi cielo tenga sentido.</p>
+<div class="name-wrap">
+<svg viewBox="0 0 640 190" role="img" aria-label="El nombre Emma dibujado con estrellas">
+  <defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <path class="name-line" d="M48 148 L48 40 L112 40 L48 94 L112 94 L48 148 L112 148
+  M155 148 L155 40 L220 40 L155 94 L220 94 L155 148 L220 148
+  M263 148 L263 40 L328 40 L263 94 L328 94 L263 148 L328 148
+  M371 148 L371 40 L436 40 L371 94 L436 94 L371 148 L436 148
+  M484 148 L484 40 L549 40 L484 94 L549 94 L484 148 L549 148" />
+  <g id="nameStars"></g>
+</svg>
+</div>
+<div class="hint">✦ TOCÁ EL BOTÓN PARA DESCUBRIR TU MENSAJE ✦</div>
+<button id="reveal">Una sorpresa para Emma ✨</button>
+<div class="message" id="message">De todas las estrellas del universo, mis ojos siempre te elegirían a vos, Emma. ❤️<div class="date">2 DE NOVIEMBRE</div><div class="small">El día en que empezó nuestra historia.</div></div>
+<footer>HECHO CON CARIÑO, SOLO PARA VOS</footer>
+</section>
+</main>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<145;i++){const s=document.createElement('i');s.className='star';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.setProperty('--t',(1+Math.random()*3)+'s');s.style.setProperty('--o',(.35+Math.random()*.65));sky.appendChild(s)}
+const ns='http://www.w3.org/2000/svg', group=document.getElementById('nameStars');
+const pts=[];
+for(let x=48;x<=549;x+=13){pts.push([x,40],[x,94],[x,148])}
+for(let y=40;y<=148;y+=13){pts.push([48,y],[112,y],[155,y],[220,y],[263,y],[328,y],[371,y],[436,y],[484,y],[549,y])}
+pts.forEach((p,i)=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',i%5===0?'2.6':'1.5');c.setAttribute('class','name-dot');c.style.animationDelay=(Math.random()*2)+'s';group.appendChild(c)});
+document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('message').classList.add('show');document.getElementById('reveal').textContent='Para siempre, Emma ✨'});
+</script>
+</body>
+</html>
