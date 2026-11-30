@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e20">
+<title>Para Emma ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at top, #17264c 0%, #080e20 55%, #030713 100%);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: .2;
+    transform: scale(.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+  padding: 55px 20px 65px;
+}
+
+h1 {
+  font-size: clamp(38px, 10vw, 65px);
+  color: #ffd8e8;
+  text-shadow: 0 0 15px #ff83b4, 0 0 35px #e65b9a;
+  margin-bottom: 12px;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #f7ddeb;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+button {
+  font-family: Georgia, serif;
+  cursor: pointer;
+  border: none;
+  transition: .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.main-button {
+  background: linear-gradient(135deg, #ffb6d2, #e879ae);
+  color: #451b38;
+  padding: 15px 27px;
+  border-radius: 30px;
+  font-size: 17px;
+  box-shadow: 0 0 22px #e879ae70;
+}
+
+.main-button:hover {
+  box-shadow: 0 0 32px #ff9bc8;
+  transform: translateY(-3px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* PRIMERA CARTA */
+
+.letter {
+  margin: 35px auto;
+  padding: 27px 23px;
+  background: rgba(255,255,255,.96);
+  color: #493044;
+  border-radius: 18px;
+  line-height: 1.9;
+  font-size: 17px;
+  box-shadow: 0 0 30px #f6a7d450;
+  animation: appear 1s ease;
+  text-align: left;
+}
+
+.letter h2 {
+  color: #bd5689;
+  text-align: center;
+  margin-top: 0;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CONTADOR */
+
+#counter {
+  margin: 50px auto 35px;
+  padding: 25px 12px;
+  border: 1px solid #f4a9d75c;
+  border-radius: 20px;
+  background: rgba(255,255,255,.055);
+  box-shadow: 0 0 25px #e879ae20;
+}
+
+#counter h2 {
+  color: #ffd5e8;
+  font-size: 21px;
+  margin-top: 0;
+}
+
+.time {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.time div {
+  padding: 12px 3px;
+  border-radius: 12px;
+  background: #ffffff12;
+}
+
+.time span {
+  display: block;
+  font-size: clamp(21px, 6vw, 32px);
+  color: #ffb6d5;
+  font-weight: bold;
+}
+
+.time small {
+  color: #e8c9dc;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.counter-message {
+  color: #ffd1e6;
+  font-style: italic;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+/* SEGUNDA CARTA */
+
+.second-section {
+  margin-top: 65px;
+  padding-top: 25px;
+}
+
+.second-section > h2 {
+  color: #ffd6e8;
+  font-size: 25px;
+  text-shadow: 0 0 15px #ff8cb8;
+  line-height: 1.5;
+}
+
+.second-section > p {
+  color: #eacddd;
+  font-size: 16px;
+}
+
+/* SOBRE */
+
+.envelope-area {
+  margin: 35px auto 15px;
+  perspective: 1000px;
+  width: 230px;
+  height: 160px;
+  position: relative;
+}
+
+.envelope {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #f5c6d9;
+  border-radius: 7px;
+  box-shadow: 0 0 30px #ff91c580;
+  cursor: pointer;
+  transition: transform .4s;
+}
+
+.envelope:hover {
+  transform: translateY(-6px);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e9a9c5;
+  border-radius: 7px;
+}
+
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 115px solid transparent;
+  border-right: 115px solid transparent;
+  border-bottom: 90px solid #f8d4e3;
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 115px solid transparent;
+  border-right: 115px solid transparent;
+  border-top: 95px solid #e9abc6;
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 4;
+}
+
+.envelope-heart {
+  position: absolute;
+  top: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 35px;
+  z-index: 5;
+  filter: drop-shadow(0 0 7px #ff80b6);
+  transition: opacity .3s;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .envelope-heart {
+  opacity: 0;
+}
+
+.envelope.open {
+  cursor: default;
+}
+
+.open-hint {
+  color: #ffd2e5;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* CARTA DEL SOBRE */
+
+.second-letter {
+  margin: 35px auto 0;
+  padding: 28px 23px;
+  background: linear-gradient(145deg, #fff9f6, #ffe7f0);
+  color: #56384a;
+  border-radius: 17px;
+  box-shadow: 0 0 35px #ff9bc755;
+  text-align: left;
+  line-height: 1.85;
+  font-size: 16px;
+  animation: letterReveal 1.3s ease both;
+}
+
+.second-letter h2 {
+  color: #b84d80;
+  text-align: center;
+  font-size: 25px;
+  margin-top: 0;
+  text-shadow: none;
+}
+
+.second-letter p {
+  margin: 0 0 19px;
+}
+
+.signature {
+  text-align: center;
+  color: #ad4779;
+  font-weight: bold;
+  margin-top: 25px !important;
+}
+
+.big-heart {
+  display: block;
+  text-align: center;
+  font-size: 38px;
+  margin: 12px 0;
+  animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 50 RAZONES */
+
+.reasons-section {
+  margin: 75px auto 40px;
+  padding: 20px 0;
+}
+
+.reasons-section h2 {
+  font-size: 29px;
+  color: #ffd5e8;
+  text-shadow: 0 0 15px #ff82b5;
+  margin-bottom: 8px;
+}
+
+.reasons-decoration {
+  color: #ffb9d6;
+  font-size: 22px;
+  margin: 15px;
+}
+
+.reasons-subtitle {
+  color: #eacddd;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+.reasons-card {
+  background: linear-gradient(145deg, #fff7f5, #ffe5ef);
+  border: 1px solid #ffd1e2;
+  border-radius: 25px;
+  padding: 30px 20px;
+  box-shadow: 0 0 35px #ff91c550;
+  color: #684258;
+  overflow: hidden;
+}
+
+.reasons-heart {
+  font-size: 48px;
+  color: #d85d94;
+  animation: heartbeat 1.7s infinite;
+}
+
+.reasons-intro {
+  font-size: 15px;
+  color: #96627d;
+  font-style: italic;
+  margin-top: 12px;
+}
+
+.reason-number {
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #c05b89;
+  letter-spacing: 2px;
+}
+
+.reason-display {
+  min-height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 5px;
+  font-size: 21px;
+  line-height: 1.6;
+  color: #633d54;
+  font-weight: 500;
+}
+
+.reason-progress {
+  height: 7px;
+  width: 100%;
+  background: #f4cbdc;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0 25px;
+}
+
+#reasonProgress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e879ae, #bd5288);
+  border-radius: 20px;
+  transition: width .6s ease;
+}
+
+.reason-button {
+  width: 100%;
+  max-width: 280px;
+}
+
+.reasons-footer {
+  margin-top: 25px;
+  color: #ad6688;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.reason-animation {
+  animation: reasonAppear .7s ease;
+}
+
+@keyframes reasonAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* GALERÍA DE FOTOS */
+
+.gallery-section {
+  margin: 75px auto 40px;
+  padding: 20px 0;
+}
+
+.gallery-section h2 {
+  font-size: 27px;
+  color: #ffd5e8;
+  text-shadow: 0 0 15px #ff82b5;
+  margin-bottom: 25px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.photo-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 10px 10px 20px 10px;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #ff91c540;
+  transition: transform .3s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.photo-card p {
+  color: #684258;
+  font-size: 13px;
+  margin: 10px 0 0 0;
+  font-style: italic;
+}
+
+/* CORAZONES FLOTANTES */
+
+.floating-heart {
+  position: fixed;
+  bottom: -30px;
+  z-index: 10;
+  pointer-events: none;
+  animation: floatUp 4s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+  15% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh) rotate(35deg);
+  }
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+  color: #d9b8ce;
+  font-size: 13px;
+  margin-top: 55px;
+  line-height: 1.7;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media(max-width: 430px) {
+  main {
+    padding: 40px 16px 50px;
+  }
+
+  .letter, .second-letter {
+    padding: 23px 18px;
+    font-size: 15px;
+  }
+
+  .time {
+    gap: 5px;
+  }
+
+  .time div {
+    padding: 10px 2px;
+  }
+
+  .envelope-area {
+    width: 220px;
+  }
+
+  .envelope-front {
+    border-left-width: 110px;
+    border-right-width: 110px;
+  }
+
+  .envelope-flap {
+    border-left-width: 110px;
+    border-right-width: 110px;
+  }
+
+  .reason-display {
+    font-size: 19px;
+  }
+
+  .reasons-card {
+    padding: 25px 16px;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main>
+
+  <!-- ENCABEZADO -->
+
+  <h1>EMMA ❤️</h1>
+
+  <p class="subtitle">
+    Pero ninguna brilla tanto como vos para mí. ✨
+  </p>
+
+  <!-- PRIMERA SORPRESA -->
+
+  <button class="main-button" id="firstButton" onclick="openFirstLetter()">
+    Abrí tu sorpresa ❤️
+  </button>
+
+  <!-- PRIMERA CARTA -->
+
+  <section id="firstLetter" class="letter hidden">
+
+    <h2>Para vos, mi amor 💗</h2>
+
+    <p>
+      Te quería dar un pequeño detallito, algo que puedas ver y recordar
+      cuando quieras lo especial y única que sos para mí.
+      Te elijo hoy y siempre, mi amor 💗💗
+    </p>
+
+    <p style="text-align:center; color:#bd5689; font-weight:bold;">
+      Te amo infinitamente ❤️
+    </p>
+
+  </section>
+
+  <!-- CONTADOR -->
+
+  <section id="counter">
+
+    <h2>Desde que comenzó nuestra historia ❤️</h2>
+
+    <div class="time">
+
+      <div>
+        <span id="days">0</span>
+        <small>DÍAS</small>
+      </div>
+
+      <div>
+        <span id="hours">0</span>
+        <small>HORAS</small>
+      </div>
+
+      <div>
+        <span id="minutes">0</span>
+        <small>MINUTOS</small>
+      </div>
+
+      <div>
+        <span id="seconds">0</span>
+        <small>SEGUNDOS</small>
+      </div>
+
+    </div>
+
+    <p class="counter-message">
+      Cada segundo te elijo y elegiría otra vez, mi amor 💘
+    </p>
+
+  </section>
+
+  <!-- SEGUNDA CARTA -->
+
+  <section class="second-section">
+
+    <h2>Y todavía tengo algo más para vos... 💗</h2>
+
+    <p>Hay algo que quiero que leas, mi amor.</p>
+
+    <!-- SOBRE INTERACTIVO -->
+
+    <div class="envelope-area">
+
+      <div
+        class="envelope"
+        id="envelope"
+        onclick="openSecondLetter()"
+        role="button"
+        tabindex="0"
+        aria-label="Abrir segunda carta"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSecondLetter();}"
+      >
+
+        <div class="envelope-back"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="envelope-heart">❤️</div>
+
+      </div>
+
+    </div>
+
+    <p class="open-hint" id="openHint">
+      Tocá el sobre para abrir tu carta 💌
+    </p>
+
+    <!-- CONTENIDO DE LA SEGUNDA CARTA -->
+
+    <article id="secondLetter" class="second-letter hidden">
+
+      <h2>Para Emma 💗</h2>
+
+      <p>
+        Emma, si estás leyendo esto, quiero que sepas que nunca me voy
+        a cansar de decirte «te amo» y que, cuando lo hago, nunca es
+        por costumbre. Siempre es una forma de recordarte lo mucho que
+        te amo, lo importante que sos para mí y lo mucho que significa
+        que estés vos a mi lado en esta vida.
+      </p>
+
+      <p>
+        Desde que empezamos a hablar sentí una rara conexión, como si
+        ya te conociese, y desde ese momento no puedo parar de pensar
+        en vos. Me hace muy feliz estar con vos, verte feliz y, sobre
+        todo, que me elijas a mí para compartir tu vida.
+      </p>
+
+      <p>
+        En serio que te amo mucho y te elijo hoy y siempre, amor.
+        No importa lo que pase, te prometo que siempre voy a estar ahí,
+        ya sea para celebrar tus logros o apoyarte cuando algo no te salga.
+      </p>
+
+      <p>
+        Nunca dudes de lo mucho que te amo. Sin duda, te elijo siempre.
+        Estoy muy feliz de poder formar parte de tu vida y siempre voy
+        a tratar de darte lo mejor, amor, porque en serio te merecés
+        eso y mucho más por la buena persona que sos, con un corazoncito
+        totalmente sincero.
+      </p>
+
+      <p>
+        Ojalá podamos cumplir nuestros sueños juntitos.
+      </p>
+
+      <p>
+        Te amo y te deseo lo mejor. 💝
+      </p>
+
+      <span class="big-heart">💗</span>
+
+      <p class="signature">
+        Con todo mi amor, para vos, Emma. ❤️
+      </p>
+
+    </article>
+
+  </section>
+
+  <!-- 50 RAZONES PARA ELEGIRTE -->
+
+  <section class="reasons-section">
+
+    <div class="reasons-decoration">✧･ﾟ: *✧･ﾟ:* 💗</div>
+
+    <h2>50 razones para elegirte</h2>
+
+    <p class="reasons-subtitle">
+      Y podría encontrar muchísimas más...
+    </p>
+
+    <div class="reasons-card">
+
+      <div class="reasons-heart">♡</div>
+
+      <p class="reasons-intro">
+        Una pequeña razón por la que te elijo cada día...
+      </p>
+
+      <div class="reason-number" id="reasonNumber">
+        00 / 50
+      </div>
+
+      <div class="reason-display" id="reasonBox">
+        Cada una de estas razones tiene un pedacito de mi corazón. ❤️
+      </div>
+
+      <div class="reason-progress">
+        <div id="reasonProgress"></div>
+      </div>
+
+      <button
+        class="main-button reason-button"
+        id="reasonButton"
+        onclick="showReason()"
+      >
+        Descubrí una razón ❤️
+      </button>
+
+      <p class="reasons-footer" id="reasonsFooter">
+        Hechas especialmente para vos, Emma. 💝
+      </p>
+
+    </div>
+
+    <div class="reasons-decoration">♡ ✨ ♡</div>
+
+  </section>
+
+  <!-- GALERÍA DE RECUERDOS -->
+  <section class="gallery-section">
+    <h2>Nuestros momentos juntitos 📸💗</h2>
+    
+    <div class="photo-grid">
+      <div class="photo-card">
+        <img src="img/foto1.jpg" alt="Momentos juntos">
+        <p>Hermosos momentos con vos ❤️</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="img/foto2.jpg" alt="Momentos juntos">
+        <p>Te amo en cada lugar 💌</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="img/foto3.jpg" alt="Momentos juntos">
+        <p>Noches mágicas a tu lado ✨</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="img/foto4.jpg" alt="Momentos juntos">
+        <p>Vibra con vos 💘</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="img/foto5.jpg" alt="Momentos juntos">
+        <p>Paseos y risas 🌸</p>
+      </div>
+
+      <div class="photo-card">
+        <img src="img/foto6.jpg" alt="Momentos juntos">
+        <p>Mi lugar favorito es con vos 💓</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Hecho con muchísimo amor, solamente para vos. ❤️
+    <br>
+    Te elijo hoy y siempre. 💗
+  </footer>
+
+</main>
+
+<script>
+
+/* =================================
+   ESTRELLAS DEL CIELO
+================================= */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 130; i++) {
+
+  const star = document.createElement("div");
+
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+  star.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+  stars.appendChild(star);
+}
+
+
+/* =================================
+   PRIMERA CARTA
+================================= */
+
+function openFirstLetter() {
+
+  const letter = document.getElementById("firstLetter");
+  const button = document.getElementById("firstButton");
+
+  letter.classList.remove("hidden");
+  button.classList.add("hidden");
+
+  letter.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  createHearts(12);
+}
+
+
+/* =================================
+   CONTADOR DESDE EL 2/11/2026 A LAS 16:15
+================================= */
+
+const startDate = new Date(2026, 10, 2, 16, 15, 0);
+
+function updateCounter() {
+
+  const now = new Date();
+
+  const difference = Math.max(0, now - startDate);
+
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
+
+
+/* =================================
+   SEGUNDA CARTA Y SOBRE
+================================= */
+
+let secondLetterOpened = false;
+
+function openSecondLetter() {
+
+  if (secondLetterOpened) return;
+
+  secondLetterOpened = true;
+
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("secondLetter");
+  const hint = document.getElementById("openHint");
+
+  envelope.classList.add("open");
+
+  hint.textContent =
+    "Una cartita hecha especialmente para vos ❤️";
+
+  createHearts(28);
+
+  setTimeout(() => {
+
+    letter.classList.remove("hidden");
+
+    letter.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }, 850);
+
+}
+
+
+/* =================================
+   50 RAZONES PARA ELEGIRTE
+================================= */
+
+const reasons = [
+
+  "Por lo buena persona que sos con todo el mundo.",
+
+  "Por lo amorosa que sos conmigo y porque siempre estás para mí.",
+
+  "Por lo hermosa que sos.",
+
+  "Por lo bien que me hacés sentir cuando estoy con vos.",
+
+  "Por querer siempre pasar tiempo conmigo, aunque no hagamos nada en especial.",
+
+  "Por hacerme un poquito más feliz cada día.",
+
+  "Por demostrarme cada día el profundo amor que tenés por mí.",
+
+  "Por tu manera de ser y tu manera de ver las cosas.",
+
+  "Por la visión que tenés del futuro y tus objetivos en la vida.",
+
+  "Por ser el amor de mi alma. 💝",
+
+  "Por mejorar todo con simplemente tu presencia.",
+
+  "Por tu sonrisita hermosa.",
+
+  "Por tus ganas de ser un poquito mejor cada día.",
+
+  "Por siempre estar para mí.",
+
+  "Por valorar cada detalle que tengo con vos.",
+
+  "Por preocuparte por mí.",
+
+  "Por tu empatía.",
+
+  "Por hacerme sentir valorado y querido.",
+
+  "Porque hacés que te extrañe aun habiéndote visto hace dos segundos.",
+
+  "Por hacerme sentir el hombre más afortunado.",
+
+  "Por hacerme reír por cualquier boludez.",
+
+  "Por elegirme cada día.",
+
+  "Por la paz que me transmitís.",
+
+  "Por nunca dejar de ser vos misma.",
+
+  "Por tus besitos riquísimos.",
+
+  "Por tus cálidos abrazos.",
+
+  "Por tu predisposición para escucharme cuando no estoy del todo contento.",
+
+  "Por tus ganas de realmente mantener la relación hasta viejitos.",
+
+  "Por la seguridad que me das de que nunca serías capaz de lastimarme.",
+
+  "Por la magnífica persona que sos.",
+
+  "Por lo feliz que me hace imaginar un futuro juntitos.",
+
+  "Por cada pequeño gesto que tenés conmigo.",
+
+  "Por querer que siempre esté ahí con vos, sin importar el lugar o la situación.",
+
+  "Porque aunque no tenga un buen día, con solo verte y estar con vos todo mejora un montón.",
+
+  "Por cómo me mirás.",
+
+  "Por estar dispuesta a abrir tu corazoncito conmigo.",
+
+  "Por elegirme a pesar de todas mis boludeces.",
+
+  "Por lo feliz que me hace ser tu novio.",
+
+  "Por lo disciplinada que sos.",
+
+  "Por lo buenita que sos.",
+
+  "Por cómo te ilusiona estar conmigo y por los pequeños detalles como este.",
+
+  "Por cada buenos días o buenas noches que me llenan de alegría antes de irme a mimir o apenas despertarme.",
+
+  "Por hacer que el tiempo cuando estoy con vos vuele.",
+
+  "Por cómo cuidás nuestra relación y por no hacer algo solamente porque quizás me podría molestar.",
+
+  "Por tu sinceridad ante distintas situaciones.",
+
+  "Por la confianza que de a poco fuimos construyendo juntitos.",
+
+  "Porque me hacés sentir como un nene chiquito cuando estoy con vos.",
+
+  "Por hacerme sentir realmente amado.",
+
+  "Por hacerme sentir que recibo incluso más de lo que realmente doy.",
+
+  "Por hacerme sentir importante para vos."
+
+];
+
+let reasonIndex = 0;
+
+
+/* =================================
+   MOSTRAR UNA RAZÓN POR VEZ
+================================= */
+
+function showReason() {
+
+  const box = document.getElementById("reasonBox");
+  const number = document.getElementById("reasonNumber");
+  const progress = document.getElementById("reasonProgress");
+  const button = document.getElementById("reasonButton");
+  const footer = document.getElementById("reasonsFooter");
+
+  if (reasonIndex >= reasons.length) {
+
+    reasonIndex = 0;
+
+    button.textContent = "Descubrí una razón ❤️";
+
+    footer.textContent =
+      "Volvamos a descubrirlas, mi amor. 💗";
+
+  }
+
+  box.classList.remove("reason-animation");
+
+  box.textContent = reasons[reasonIndex];
+
+  reasonIndex++;
+
+  number.textContent =
+    String(reasonIndex).padStart(2, "0") + " / 50";
+
+  progress.style.width =
+    (reasonIndex / reasons.length * 100) + "%";
+
+  void box.offsetWidth;
+
+  box.classList.add("reason-animation");
+
+  createHearts(5);
+
+  if (reasonIndex === reasons.length) {
+
+    button.textContent =
+      "Volver a descubrirlas 💗";
+
+    footer.textContent =
+      "Y estas son solamente 50 de las infinitas razones por las que te elijo. Te amo, Emma. 💝";
+
+    createHearts(20);
+
+  }
+
+}
+
+
+/* =================================
+   CORAZONES FLOTANTES
+================================= */
+
+function createHearts(amount) {
+
+  const symbols = ["❤️", "💗", "💕", "💖", "💘"];
+
+  for (let i = 0; i < amount; i++) {
+
+    setTimeout(() => {
+
+      const heart = document.createElement("div");
+
+      heart.className = "floating-heart";
+
+      heart.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+      heart.style.left = Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 22) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4100);
+
+    }, i * 90);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
