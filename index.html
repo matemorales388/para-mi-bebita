@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e20">
+<title>Para Emma ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at top, #17264c 0%, #080e20 55%, #030713 100%);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: .2;
+    transform: scale(.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+  padding: 55px 20px 65px;
+}
+
+h1 {
+  font-size: clamp(38px, 10vw, 65px);
+  color: #ffd8e8;
+  text-shadow: 0 0 15px #ff83b4, 0 0 35px #e65b9a;
+  margin-bottom: 12px;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #f7ddeb;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+button {
+  font-family: Georgia, serif;
+  cursor: pointer;
+  border: none;
+  transition: .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.main-button {
+  background: linear-gradient(135deg, #ffb6d2, #e879ae);
+  color: #451b38;
+  padding: 15px 27px;
+  border-radius: 30px;
+  font-size: 17px;
+  box-shadow: 0 0 22px #e879ae70;
+}
+
+.main-button:hover {
+  box-shadow: 0 0 32px #ff9bc8;
+  transform: translateY(-3px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* PRIMERA CARTA */
+
+.letter {
+  margin: 35px auto;
+  padding: 27px 23px;
+  background: rgba(255,255,255,.96);
+  color: #493044;
+  border-radius: 18px;
+  line-height: 1.9;
+  font-size: 17px;
+  box-shadow: 0 0 30px #f6a7d450;
+  animation: appear 1s ease;
+  text-align: left;
+}
+
+.letter h2 {
+  color: #bd5689;
+  text-align: center;
+  margin-top: 0;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CONTADOR */
+
+#counter {
+  margin: 50px auto 35px;
+  padding: 25px 12px;
+  border: 1px solid #f4a9d75c;
+  border-radius: 20px;
+  background: rgba(255,255,255,.055);
+  box-shadow: 0 0 25px #e879ae20;
+}
+
+#counter h2 {
+  color: #ffd5e8;
+  font-size: 21px;
+  margin-top: 0;
+}
+
+.time {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.time div {
+  padding: 12px 3px;
+  border-radius: 12px;
+  background: #ffffff12;
+}
+
+.time span {
+  display: block;
+  font-size: clamp(21px, 6vw, 32px);
+  color: #ffb6d5;
+  font-weight: bold;
+}
+
+.time small {
+  color: #e8c9dc;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.counter-message {
+  color: #ffd1e6;
+  font-style: italic;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+/* SEGUNDA CARTA */
+
+.second-section {
+  margin-top: 65px;
+  padding-top: 25px;
+}
+
+.second-section > h2 {
+  color: #ffd6e8;
+  font-size: 25px;
+  text-shadow: 0 0 15px #ff8cb8;
+  line-height: 1.5;
+}
+
+.second-section > p {
+  color: #eacddd;
+  font-size: 16px;
+}
+
+/* SOBRE */
+
+.envelope-area {
+  margin: 35px auto 15px;
+  perspective: 1000px;
+  width: 230px;
+  height: 160px;
+  position: relative;
+}
+
+.envelope {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #f5c6d9;
+  border-radius: 7px;
+  box-shadow: 0 0 30px #ff91c580;
+  cursor: pointer;
+  transition: transform .4s;
+}
+
+.envelope:hover {
+  transform: translateY(-6px);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e9a9c5;
+  border-radius: 7px;
+}
+
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 115px solid transparent;
+  border-right: 115px solid transparent;
+  border-bottom: 90px solid #f8d4e3;
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 115px solid transparent;
+  border-right: 115px solid transparent;
+  border-top: 95px solid #e9abc6;
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 4;
+}
+
+.envelope-heart {
+  position: absolute;
+  top: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 35px;
+  z-index: 5;
+  filter: drop-shadow(0 0 7px #ff80b6);
+  transition: opacity .3s;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .envelope-heart {
+  opacity: 0;
+}
+
+.envelope.open {
+  cursor: default;
+}
+
+.open-hint {
+  color: #ffd2e5;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* CARTA DEL SOBRE */
+
+.second-letter {
+  margin: 35px auto 0;
+  padding: 28px 23px;
+  background: linear-gradient(145deg, #fff9f6, #ffe7f0);
+  color: #56384a;
+  border-radius: 17px;
+  box-shadow: 0 0 35px #ff9bc755;
+  text-align: left;
+  line-height: 1.85;
+  font-size: 16px;
+  animation: letterReveal 1.3s ease both;
+}
+
+.second-letter h2 {
+  color: #b84d80;
+  text-align: center;
+  font-size: 25px;
+  margin-top: 0;
+  text-shadow: none;
+}
+
+.second-letter p {
+  margin: 0 0 19px;
+}
+
+.signature {
+  text-align: center;
+  color: #ad4779;
+  font-weight: bold;
+  margin-top: 25px !important;
+}
+
+.big-heart {
+  display: block;
+  text-align: center;
+  font-size: 38px;
+  margin: 12px 0;
+  animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 50 RAZONES PARA ELEGIRTE */
+
+.reasons-section {
+  margin: 75px auto 40px;
+  padding: 20px 0;
+}
+
+.reasons-section h2 {
+  font-size: 29px;
+  color: #ffd5e8;
+  text-shadow: 0 0 15px #ff82b5;
+  margin-bottom: 8px;
+}
+
+.reasons-decoration {
+  color: #ffb9d6;
+  font-size: 22px;
+  margin: 15px;
+}
+
+.reasons-subtitle {
+  color: #eacddd;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+.reasons-card {
+  background: linear-gradient(145deg, #fff7f5, #ffe5ef);
+  border: 1px solid #ffd1e2
